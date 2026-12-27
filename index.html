@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vacaciones</title>
+
+  <!-- Android / Chrome -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0b1f3a">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+
+  <!-- iPhone / Safari -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Vacaciones">
+  <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png">
+
+  <script>
+    const URL_PORTAL = "https://script.google.com/macros/s/AKfycbwby6uMhP1reASJXrp4W7S5n_VogoqrcYGjjLpK7K5t5C89VG7EV_5SNTVumwWiDodl/exec";
+
+    // Si ya se abre desde el icono instalado en la pantalla de inicio, entra directo al portal
+    const esAppInstalada = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+    if (esAppInstalada) {
+      window.location.replace(URL_PORTAL);
+    }
+  </script>
+
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #0b1f3a;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+    }
+    .card {
+      background: #132c4f;
+      border-radius: 18px;
+      padding: 32px 24px;
+      max-width: 380px;
+      width: 100%;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+    .logo {
+      width: 112px;
+      height: 112px;
+      border-radius: 22px;
+      object-fit: cover;
+      margin-bottom: 16px;
+    }
+    h1 { margin: 0 0 8px; font-size: 24px; letter-spacing: 0.5px; }
+    p { margin: 0 0 22px; font-size: 14px; color: #cbd5e1; line-height: 1.5; }
+    .btn {
+      display: block;
+      width: 100%;
+      background: #22c55e;
+      color: #052e16;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 16px;
+      padding: 14px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+    .ayuda {
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 13px;
+      text-align: left;
+      color: #e2e8f0;
+    }
+    .ayuda strong { color: #ffffff; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <img src="icon-192.png" alt="Vacaciones" class="logo">
+    <h1>VACACIONES</h1>
+    <p>Instala este acceso directo en tu móvil para entrar siempre con un toque.</p>
+
+    <a class="btn" href="https://script.google.com/macros/s/AKfycbwby6uMhP1reASJXrp4W7S5n_VogoqrcYGjjLpK7K5t5C89VG7EV_5SNTVumwWiDodl/exec">
+      Entrar al portal
+    </a>
+
+    <div class="ayuda">
+      <strong>Android (Chrome):</strong> menú ⋮ → <em>Añadir a pantalla de inicio</em> o <em>Instalar aplicación</em>.<br><br>
+      <strong>iPhone (Safari):</strong> botón Compartir → <em>Añadir a pantalla de inicio</em>.
+    </div>
+  </div>
+</body>
+</html>
